@@ -11,11 +11,11 @@ export function ConcentricRadiiDemo() {
     <div className="flex flex-col items-center gap-10 w-full max-w-[400px]">
       <div className="flex flex-col items-center gap-4 w-full">
         <div 
-          className="w-48 h-48 bg-[#E5E5E5] dark:bg-[#262626] flex items-center justify-center transition-all duration-300"
+          className="w-48 h-48 bg-[#E5E5E5] dark:bg-[#262626] flex items-center justify-center transition-[border-radius] duration-300"
           style={{ borderRadius: `${outerRadius}px`, padding: `${padding}px` }}
         >
           <div 
-            className="w-full h-full bg-[#171717] dark:bg-[#EDEDED] transition-all duration-300"
+            className="w-full h-full bg-[#171717] dark:bg-[#EDEDED] transition-[border-radius] duration-300"
             style={{ borderRadius: `${innerRadius}px` }}
           />
         </div>

@@ -17,6 +17,10 @@
     @apply font-sans text-[15px] leading-[1.6];
   }
 
+  h1, h2, h3 {
+    text-wrap: balance;
+  }
+
   ::selection {
     @apply bg-[#171717]/10 dark:bg-[#EDEDED]/10;
   }
@@ -44,5 +48,26 @@
   
   .link-hover {
     @apply transition-colors duration-200 hover:text-[#0A0A0A] dark:hover:text-white;
+  }
+}
+
+/* Suppress all transitions during theme switch */
+.no-transitions,
+.no-transitions *,
+.no-transitions *::before,
+.no-transitions *::after {
+  transition-duration: 0s !important;
+}
+
+/* Prevent stuck hover states on touch devices */
+@media (hover: hover) and (pointer: fine) {
+  .arrow-hover {
+    /* Arrow micro-interactions only on devices with real hover */
+  }
+}
+
+@media not all and (hover: hover) {
+  .arrow-hover {
+    transform: none !important;
   }
 }

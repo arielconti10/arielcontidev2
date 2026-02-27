@@ -27,7 +27,7 @@ export function Artifact({ children, caption, ariaLabel }: ArtifactProps) {
         transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
         className={`
           relative w-full min-h-[240px] rounded-xl p-6 md:p-8 flex flex-col items-center justify-center
-          bg-[#F5F5F3] dark:bg-[#141414] transition-all duration-300
+          bg-[#F5F5F3] dark:bg-[#141414] transition-[box-shadow,border-color] duration-300
           ${isHovered ? 'shadow-[0_2px_8px_rgba(0,0,0,0.04)] dark:shadow-[0_2px_8px_rgba(255,255,255,0.02)]' : ''}
           ${isActive ? 'border-[#171717]/12 dark:border-[#EDEDED]/12' : 'border-[#171717]/[0.06] dark:border-[#EDEDED]/[0.06]'}
           border border-solid

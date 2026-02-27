@@ -1,38 +1,35 @@
 import { useEffect, useState } from 'react';
 import { motion } from 'motion/react';
 import { Moon, Sun } from 'lucide-react';
-import { BrowserRouter as Router, Routes, Route, Link } from 'react-router-dom';
+import { BrowserRouter as Router, Routes, Route, Link, useLocation } from 'react-router-dom';
 import { WritingPost } from './pages/WritingPost';
+import { useMotionVariants } from './hooks/useMotionVariants';
+
+function ScrollToTop() {
+  const { pathname } = useLocation();
+
+  useEffect(() => {
+    window.scrollTo(0, 0);
+  }, [pathname]);
+
+  return null;
+}
 
 function Home() {
-  const staggerContainer = {
-    hidden: { opacity: 0 },
-    show: {
-      opacity: 1,
-      transition: {
-        staggerChildren: 0.05,
-        delayChildren: 0.1,
-      },
-    },
-  };
+  const { fadeUp, staggerContainer } = useMotionVariants();
+  const hasPlayedStagger = sessionStorage.getItem('home-stagger-played') === 'true';
 
-  const fadeUp = {
-    hidden: { opacity: 0, y: 8 },
-    show: { 
-      opacity: 1, 
-      y: 0,
-      transition: {
-        duration: 0.4,
-        ease: [0.16, 1, 0.3, 1],
-      }
-    },
-  };
+  useEffect(() => {
+    if (!hasPlayedStagger) {
+      sessionStorage.setItem('home-stagger-played', 'true');
+    }
+  }, [hasPlayedStagger]);
 
   return (
     <div className="min-h-screen max-w-[640px] mx-auto px-6 py-24 md:py-32 flex flex-col gap-24">
-      <motion.main 
+      <motion.main
         variants={staggerContainer}
-        initial="hidden"
+        initial={hasPlayedStagger ? 'show' : 'hidden'}
         animate="show"
         className="flex flex-col gap-24"
       >
@@ -42,7 +39,7 @@ function Home() {
             <h1 className="text-[20px] font-semibold optical-align">Ariel</h1>
             <p className="text-[#737373] dark:text-[#888888]">Design Engineer</p>
           </div>
-          
+
           <div className="flex flex-col gap-4">
             <p>
               Team lead at <a href="#" className="link-underline">Autonomi</a>, building AI-native compliance tooling.
@@ -56,13 +53,13 @@ function Home() {
 
           <div className="flex items-center gap-4 text-[#737373] dark:text-[#888888] mt-2">
             <a href="#" className="link-hover group flex items-center gap-1">
-              GitHub <span className="transition-transform duration-200 group-hover:translate-x-[2px] group-hover:-translate-y-[2px]">↗</span>
+              GitHub <span className="arrow-hover transition-transform duration-200 group-hover:translate-x-[2px] group-hover:-translate-y-[2px]">&#x2197;</span>
             </a>
             <a href="#" className="link-hover group flex items-center gap-1">
-              X <span className="transition-transform duration-200 group-hover:translate-x-[2px] group-hover:-translate-y-[2px]">↗</span>
+              X <span className="arrow-hover transition-transform duration-200 group-hover:translate-x-[2px] group-hover:-translate-y-[2px]">&#x2197;</span>
             </a>
             <a href="mailto:arielconti10@gmail.com" className="link-hover group flex items-center gap-1">
-              Email <span className="transition-transform duration-200 group-hover:translate-x-[2px] group-hover:-translate-y-[2px]">↗</span>
+              Email <span className="arrow-hover transition-transform duration-200 group-hover:translate-x-[2px] group-hover:-translate-y-[2px]">&#x2197;</span>
             </a>
           </div>
         </motion.section>
@@ -127,7 +124,7 @@ function Home() {
 
         {/* Footer */}
         <motion.footer variants={fadeUp} className="pt-8 border-t border-[#E5E5E5] dark:border-[#262626] flex flex-col sm:flex-row justify-between text-[13px] text-[#737373] dark:text-[#888888]">
-          <p>© 2026 Ariel · Built with React & Tailwind</p>
+          <p>&copy; 2026 Ariel &middot; Built with React & Tailwind</p>
           <p className="font-mono mt-2 sm:mt-0">v1.0.0</p>
         </motion.footer>
       </motion.main>
@@ -142,12 +139,14 @@ export default function App() {
     if (document.documentElement.classList.contains('dark')) {
       setTheme('dark');
     }
-    
+
     // Easter egg for developers
     console.log('%cCrafted with care.', 'font-family: monospace; font-size: 12px; color: #737373;');
   }, []);
 
   const toggleTheme = () => {
+    document.documentElement.classList.add('no-transitions');
+
     if (theme === 'light') {
       document.documentElement.classList.add('dark');
       localStorage.theme = 'dark';
@@ -157,15 +156,23 @@ export default function App() {
       localStorage.theme = 'light';
       setTheme('light');
     }
+
+    requestAnimationFrame(() => {
+      requestAnimationFrame(() => {
+        document.documentElement.classList.remove('no-transitions');
+      });
+    });
   };
 
   return (
     <Router>
+      <ScrollToTop />
+
       {/* Theme Toggle */}
       <div className="fixed top-6 right-6 md:top-8 md:right-8 z-50">
         <button
           onClick={toggleTheme}
-          className="p-2 rounded-md text-[#737373] hover:text-[#171717] dark:text-[#888888] dark:hover:text-[#EDEDED] transition-colors duration-200 focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-[#171717]/20 dark:focus-visible:ring-[#EDEDED]/20 dark:focus-visible:ring-offset-[#0A0A0A] outline-none"
+          className="min-w-[44px] min-h-[44px] flex items-center justify-center rounded-md text-[#737373] hover:text-[#171717] dark:text-[#888888] dark:hover:text-[#EDEDED] transition-colors duration-200 focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-[#171717]/20 dark:focus-visible:ring-[#EDEDED]/20 dark:focus-visible:ring-offset-[#0A0A0A] outline-none"
           aria-label="Toggle theme"
         >
           {theme === 'light' ? <Moon size={14} strokeWidth={2} /> : <Sun size={14} strokeWidth={2} />}
